@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="auth-container dashboard" id="dashboard">
+        <!-- Filled by JS -->
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Redirect if NOT logged in
+        if (!Auth.isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+
+        const user = Auth.getCurrentUser();
+        const initials = user.fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+
+        document.getElementById('dashboard').innerHTML = `
+            <div class="avatar">${initials}</div>
+            <h2>Welcome, ${user.fullName}!</h2>
+            <p>You're logged in successfully</p>
+
+            <div class="info-card">
+                <div class="label">Email</div>
+                <div class="value">${user.email}</div>
+            </div>
+
+            ${user.phone ? `
+            <div class="info-card">
+                <div class="label">Phone</div>
+                <div class="value">${user.phone}</div>
+            </div>
+            ` : ''}
+
+            <div class="info-card">
+                <div class="label">Member Since</div>
+                <div class="value">${new Date(user.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+            </div>
+
+            <button class="btn btn-logout" onclick="Auth.logout()">Logout</button>
+        `;
+    </script>
+</body>
+</html>
